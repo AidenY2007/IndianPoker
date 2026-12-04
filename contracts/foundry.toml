@@ -1,0 +1,20 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+via_ir = true
+optimizer = true
+optimizer_runs = 200
+# MegaETH has no 24KB contract-size limit; the shuffle verifier alone is ~30KB.
+code_size_limit = 1000000
+fs_permissions = [{ access = "read", path = "./test/vectors" }, { access = "read-write", path = "./deployments" }]
+gas_limit = "18446744073709551615"
+
+[rpc_endpoints]
+megaeth_testnet = "https://carrot.megaeth.com/rpc"
+local = "http://127.0.0.1:8545"
+
+[lint]
+lint_on_build = false

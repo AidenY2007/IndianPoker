@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+circuits/build/
+circuits/ptau/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+web/dist/
+.DS_Store
+.bots.json
+
+# rebuilt from shuffle.zkey.part* by scripts/zkey.mjs (GitHub 100MB limit)
+web/public/circuits/shuffle.zkey

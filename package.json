@@ -1,0 +1,30 @@
+{
+  "name": "indian-poker",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "sdk",
+    "web"
+  ],
+  "scripts": {
+    "circuits:build": "bash circuits/build.sh && node scripts/zkey.mjs split",
+    "test:sdk": "node --test 'sdk/test/*.test.ts'",
+    "contracts:build": "cd contracts && forge build && cd .. && node scripts/export-abi.mjs",
+    "contracts:test": "cd contracts && forge test",
+    "deploy": "npm run contracts:build && node scripts/deploy.ts",
+    "deploy:local": "npm run contracts:build && node scripts/deploy.ts --network local",
+    "bots": "node scripts/bots.ts",
+    "anvil": "anvil --code-size-limit 1000000 --gas-limit 2000000000 --block-time 1 --silent",
+    "dev": "node scripts/zkey.mjs join && npm run dev -w web",
+    "build": "node scripts/zkey.mjs join && npm run build -w web",
+    "estimate": "node scripts/estimate.ts",
+    "dev:local": "npm run dev:local -w web",
+    "postinstall": "node scripts/zkey.mjs join"
+  },
+  "devDependencies": {
+    "circom2": "^0.2.23",
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.1.7",
+    "snarkjs": "^0.7.6"
+  }
+}
