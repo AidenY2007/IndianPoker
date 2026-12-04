@@ -40,6 +40,24 @@ npm run dev                 # http://localhost:5173
 **Play solo with bots:** `npm run bots -- --table 1 --count 2`. Bots are funded from your `PRIVATE_KEY` and
 keep their keys in `.bots.json`. Press Ctrl-C and they leave and cash out.
 
+## Let others play (host the web app)
+
+The contracts are public on MegaETH, so the web app is a plain static site. Host it anywhere and share the URL.
+
+**Vercel (recommended, auto-redeploys on every push):** go to vercel.com/new, import this GitHub repo, and click Deploy.
+`vercel.json` already sets the build command (`npm run build`), the output folder (`web/dist`) and the SPA rewrites.
+
+**Netlify / Cloudflare Pages:** set the build command to `npm run build` and the output directory to `web/dist`.
+`web/public/_redirects` handles the routing.
+
+The 110 MB shuffle proving key is served as six parts of 20 MB or less (`circuits/manifest.json`), and the
+browser joins them itself, so per-file host limits don't matter.
+
+Your players need:
+1. A browser wallet (MetaMask, Rabby, …). The app offers to add MegaETH testnet (chain 6343).
+2. A little testnet ETH from <https://testnet.megaeth.com>: the buy-in plus 0.003 ETH for session gas.
+3. A table link, e.g. `https://your-site/table/1`.
+
 ## Run everything locally (no testnet funds)
 
 ```bash

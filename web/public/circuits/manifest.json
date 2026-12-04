@@ -1,0 +1,10 @@
+{
+  "shuffle": [
+    "shuffle.zkey.part0",
+    "shuffle.zkey.part1",
+    "shuffle.zkey.part2",
+    "shuffle.zkey.part3",
+    "shuffle.zkey.part4",
+    "shuffle.zkey.part5"
+  ]
+}

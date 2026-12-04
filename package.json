@@ -16,7 +16,7 @@
     "bots": "node scripts/bots.ts",
     "anvil": "anvil --code-size-limit 1000000 --gas-limit 2000000000 --block-time 1 --silent",
     "dev": "node scripts/zkey.mjs join && npm run dev -w web",
-    "build": "node scripts/zkey.mjs join && npm run build -w web",
+    "build": "node scripts/zkey.mjs join && npm run build -w web && node scripts/zkey.mjs prune-dist",
     "estimate": "node scripts/estimate.ts",
     "dev:local": "npm run dev:local -w web",
     "postinstall": "node scripts/zkey.mjs join"
