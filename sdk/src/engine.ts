@@ -337,9 +337,15 @@ export class TableEngine {
         const name = e?.cause?.data?.errorName ?? e?.cause?.reason ?? e?.shortMessage ?? String(e);
         throw new Error(`${functionName}: ${name}`);
       }
+      // Buffer the estimate: when several players submit at once, the LAST share/action also
+      // decodes cards and advances the phase, costing more than it was estimated for.
+      const est = await client.estimateContractGas({
+        address, abi: indianPokerAbi, functionName: functionName as any, args: args as any,
+        account: wallet.account!,
+      } as any);
       const hash = await wallet.writeContract({
         address, abi: indianPokerAbi, functionName: functionName as any, args: args as any,
-        account: wallet.account!, chain: wallet.chain,
+        account: wallet.account!, chain: wallet.chain, gas: (est * 3n) / 2n + 1_500_000n,
       } as any);
       const rc = await client.waitForTransactionReceipt({ hash, pollingInterval: 250 });
       if (rc.status !== "success") throw new Error(`${functionName} reverted`);
