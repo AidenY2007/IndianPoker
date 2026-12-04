@@ -1,1 +1,14 @@
-{}
+{
+  "6343": {
+    "network": "megaeth",
+    "address": "0x4fe3fb080513d1f9cca3ec1b26ee00acafbc6bca",
+    "verifiers": {
+      "shuffle": "0xe65e8bdc6f77cb26a75e4f7c49179f37868d353c",
+      "reveal": "0x6e6775560a0e4530e8afb1aa94b21c35e35f9355",
+      "share": "0x6c3831831be2725bd74e71485f2f089f84d02fe5"
+    },
+    "startBlock": 36634039,
+    "deployer": "0xd58Af7729C20B8108D6E1396931720bDf7a35Eee",
+    "deployedAt": "2026-12-04T00:34:56.028Z"
+  }
+}
